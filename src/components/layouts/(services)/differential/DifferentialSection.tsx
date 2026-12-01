@@ -1,4 +1,5 @@
 import { SubtitleSectionService } from "@/components/ui/subtitle-section";
+import { Reveal } from "@/utils/Reveal";
 
 import { DifferentialWrapper } from "./DifferentialWrapper";
 
@@ -9,7 +10,9 @@ export const DifferentialSection = () => {
       id="diferenciais"
     >
       <div className="lg:container mx-auto lg:px-12 md:px-10 px-8">
-        <SubtitleSectionService>Diferenciais</SubtitleSectionService>
+        <Reveal direction="top">
+          <SubtitleSectionService>Diferenciais</SubtitleSectionService>
+        </Reveal>
 
         <DifferentialWrapper />
       </div>

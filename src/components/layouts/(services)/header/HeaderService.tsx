@@ -6,7 +6,6 @@ import { LinkButtonService } from "@/components/ui/button/LinkButtonService";
 import { HeaderContainer } from "@/components/ui/header-container";
 import { Logo } from "@/components/ui/logo";
 import { useMobile } from "@/hooks/use-mobile";
-import { slideFromLeft, slideFromRight } from "@/utils/motion";
 import { Reveal } from "@/utils/Reveal";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
 
@@ -33,7 +32,7 @@ export const HeaderService = () => {
   return (
     <HeaderContainer navbarOpen={navbarOpen}>
       <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
-        <Reveal variants={slideFromLeft(0.2)}>
+        <Reveal direction="left">
           <Logo href="/servicos" />
         </Reveal>
 
@@ -44,7 +43,7 @@ export const HeaderService = () => {
         />
 
         <div className="hidden tablet:flex tablet:items-center tablet:space-x-6 tablet:w-auto">
-          <Reveal variants={slideFromRight(0.2)}>
+          <Reveal direction="right">
             <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
               {navLinks.map((link) => (
                 <li key={link.id}>
@@ -54,13 +53,15 @@ export const HeaderService = () => {
             </ul>
           </Reveal>
 
-          <LinkButtonService
-            classNameCustom="py-2 px-2"
-            href={getWhatsAppUrl("budget")}
-          >
-            Orçamento
-            <WhatsAppIcon2 />
-          </LinkButtonService>
+          <Reveal direction="right" delay={0.2}>
+            <LinkButtonService
+              classNameCustom="py-2 px-2"
+              href={getWhatsAppUrl("budget")}
+            >
+              Orçamento
+              <WhatsAppIcon2 />
+            </LinkButtonService>
+          </Reveal>
         </div>
       </div>
 

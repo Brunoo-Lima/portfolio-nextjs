@@ -3,22 +3,31 @@ import Image from "next/image";
 import { SectionContainer } from "@/components/ui/section-container";
 import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { workStagesList } from "@/mocks/workStagesList";
+import { Reveal } from "@/utils/Reveal";
 
 import { Stage } from "./Stage";
 
 export const WorkStages = () => {
   return (
     <SectionContainer id="processo">
-      <SubtitleSectionService>Processo de trabalho</SubtitleSectionService>
+      <Reveal direction="top">
+        <SubtitleSectionService>Processo de trabalho</SubtitleSectionService>
+      </Reveal>
 
       <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
         <div className="flex flex-col gap-y-8">
           {workStagesList.map((stage) => (
-            <Stage key={stage.id} stage={stage} />
+            <Reveal key={stage.id} direction="top" delay={0.3 + stage.id * 0.1}>
+              <Stage stage={stage} />
+            </Reveal>
           ))}
         </div>
 
-        <div className="relative isolate w-full">
+        <Reveal
+          direction="none"
+          delay={0.5}
+          className="relative isolate w-full"
+        >
           <div
             aria-hidden="true"
             className="
@@ -38,7 +47,7 @@ export const WorkStages = () => {
             height={675}
             className="mx-auto h-auto w-full max-w-md"
           />
-        </div>
+        </Reveal>
       </div>
     </SectionContainer>
   );

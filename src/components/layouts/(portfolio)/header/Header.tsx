@@ -1,15 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 
+import { ButtonMobileMenu } from "@/components/ui/button/ButtonMobileMenu";
 import { HeaderContainer } from "@/components/ui/header-container";
 import { Logo } from "@/components/ui/logo";
-import {
-  slideFromLeft,
-  slideFromRight,
-  visibleFromOpacityZero,
-} from "@/utils/motion";
+import { useMobile } from "@/hooks/use-mobile";
 import { Reveal } from "@/utils/Reveal";
 
 import { MenuMobile } from "./MenuMobile";
@@ -31,32 +27,9 @@ const navLinks: NavLinksProps[] = [
 ];
 
 export const Header = () => {
-  const [navbarOpen, setNavbarOpen] = useState(false);
   const t = useTranslations("Header");
   const locale = useLocale();
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      const navbar = document.getElementById("navbar");
-      const mobileMenu = document.getElementById("mobile-menu");
-
-      if (
-        navbarOpen &&
-        navbar &&
-        mobileMenu &&
-        !navbar.contains(e.target as Node) &&
-        !mobileMenu.contains(e.target as Node)
-      ) {
-        setNavbarOpen(false);
-      }
-    }
-
-    document.addEventListener("click", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, [navbarOpen]);
+  const { navbarOpen, handleOpenNavbar } = useMobile();
 
   const visibleNavLinks = navLinks.filter((link) => {
     if (link.href === "/servicos" && locale === "en") {
@@ -66,66 +39,38 @@ export const Header = () => {
     return true;
   });
 
-  function handleOpenNavbar() {
-    setNavbarOpen(!navbarOpen);
-  }
-
   return (
     <HeaderContainer>
-      <Reveal variants={visibleFromOpacityZero}>
-        <div className="flex fle-wrap items-center justify-between mx-auto p-8 container">
-          <Reveal variants={slideFromLeft(0.2)}>
-            <Logo href="/" />
+      <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
+        <Reveal direction="none">
+          <Logo href="/" />
+        </Reveal>
+
+        <ButtonMobileMenu
+          onOpenNavbar={handleOpenNavbar}
+          openNavbar={navbarOpen}
+          className="tablet:hidden"
+        />
+
+        <div
+          className="hidden tablet:flex tablet:items-center tablet:gap-x-6 tablet:w-auto"
+          id="navbar"
+        >
+          <Reveal direction="right" delay={0.2}>
+            <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
+              {visibleNavLinks.map((link) => (
+                <li key={link.id}>
+                  <NavLink href={link.href} label={t(link.title)} />
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
-          <div className="block lg:hidden" id="mobile-menu">
-            <button
-              type="button"
-              onClick={handleOpenNavbar}
-              className="group flex p-2 cursor-pointer items-center justify-center"
-            >
-              <div className="space-y-2">
-                <span
-                  className={`block h-px w-8 rounded-full bg-foreground transition-transform ease-in-out duration-500 ${
-                    !navbarOpen
-                      ? "-translate-y-1.0"
-                      : "transition-transform ease-in-out translate-y-2 -rotate-45"
-                  }`}
-                ></span>
-                <span
-                  className={`block h-px w-8 rounded-full bg-foreground transition-opacity ease-in-out duration-500 ${
-                    navbarOpen ? "opacity-0" : "translate-y-1.0 opacity-100"
-                  } `}
-                ></span>
-                <span
-                  className={`block h-px w-8 rounded-full bg-foreground transition-transform ease-in-out duration-500 ${
-                    !navbarOpen
-                      ? "translate-y-1.0"
-                      : "transition-transform ease-in-out -translate-y-2 rotate-45"
-                  }`}
-                ></span>
-              </div>
-            </button>
-          </div>
-
-          <div
-            className="hidden lg:flex md:items-center md:space-x-6 md:w-auto"
-            id="navbar"
-          >
-            <Reveal variants={slideFromRight(0.2)}>
-              <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
-                {visibleNavLinks.map((link) => (
-                  <li key={link.id}>
-                    <NavLink href={link.href} label={t(link.title)} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
+          <Reveal direction="none" delay={0.3 + visibleNavLinks.length * 0.1}>
             <SwitcherLanguage />
-          </div>
+          </Reveal>
         </div>
-      </Reveal>
+      </div>
 
       {navbarOpen && (
         <MenuMobile

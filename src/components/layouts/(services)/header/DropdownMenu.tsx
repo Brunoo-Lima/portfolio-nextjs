@@ -10,14 +10,9 @@ import { NavLink } from "./NavLink";
 interface IDropdownMenuProps {
   isMenuOpen: boolean;
   closeMenu: () => void;
-  t: (key: string) => string;
 }
 
-export const DropdownMenu = ({
-  isMenuOpen,
-  closeMenu,
-  t,
-}: IDropdownMenuProps) => {
+export const DropdownMenu = ({ isMenuOpen, closeMenu }: IDropdownMenuProps) => {
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 830px)");
     const handler = (e: MediaQueryListEvent) => e.matches && closeMenu();
@@ -55,7 +50,7 @@ export const DropdownMenu = ({
               <NavLink
                 href={link.href}
                 onClick={closeMenu}
-                label={t(link.title)}
+                label={link.title}
               />
             </li>
           ))}
@@ -65,7 +60,7 @@ export const DropdownMenu = ({
           classNameCustom="py-2 px-2"
           href={getWhatsAppUrl("budget")}
         >
-          {t("budget")}
+          Orçamento
           <WhatsAppIcon2 />
         </LinkButtonService>
       </div>

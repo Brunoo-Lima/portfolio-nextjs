@@ -1,7 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-
 import { WhatsAppIcon2 } from "@/components/icons/WhatsappIcon2";
 import { ButtonMobileMenu } from "@/components/ui/button/ButtonMobileMenu";
 import { LinkButtonService } from "@/components/ui/button/LinkButtonService";
@@ -22,15 +20,14 @@ export type NavLinksProps = {
 };
 
 export const navLinks: NavLinksProps[] = [
-  { id: 1, title: "services", href: "#" },
-  { id: 2, title: "projects", href: "#projects" },
-  { id: 3, title: "differentials", href: "#differentials" },
-  { id: 4, title: "process", href: "#process" },
-  { id: 5, title: "doubts", href: "#doubts" },
+  { id: 1, title: "Serviços", href: "#servicos" },
+  { id: 2, title: "Projetos", href: "#projetos" },
+  { id: 3, title: "Diferenciais", href: "#diferenciais" },
+  { id: 4, title: "Processo", href: "#processo" },
+  { id: 5, title: "Dúvidas", href: "#duvidas" },
 ];
 
 export const HeaderService = () => {
-  const t = useTranslations("ServiceHeader");
   const { navbarOpen, handleOpenNavbar, closeNavbar } = useMobile();
 
   return (
@@ -51,7 +48,7 @@ export const HeaderService = () => {
             <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <NavLink href={link.href} label={t(link.title)} />
+                  <NavLink href={link.href} label={link.title} />
                 </li>
               ))}
             </ul>
@@ -61,13 +58,13 @@ export const HeaderService = () => {
             classNameCustom="py-2 px-2"
             href={getWhatsAppUrl("budget")}
           >
-            {t("budget")}
+            Orçamento
             <WhatsAppIcon2 />
           </LinkButtonService>
         </div>
       </div>
 
-      <DropdownMenu t={t} closeMenu={closeNavbar} isMenuOpen={navbarOpen} />
+      <DropdownMenu closeMenu={closeNavbar} isMenuOpen={navbarOpen} />
     </HeaderContainer>
   );
 };

@@ -3,6 +3,8 @@
 import { motion, useInView, Variants } from "motion/react";
 import { ReactNode, useRef } from "react";
 
+import { cn } from "@/lib/utils";
+
 type RevealProps = {
   children: ReactNode;
   variants?: Variants;
@@ -10,18 +12,18 @@ type RevealProps = {
 };
 
 export function Reveal({ children, variants, className }: RevealProps) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
   return (
-    <div ref={ref} className={className}>
-      <motion.div
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={variants}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      ref={ref}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      variants={variants}
+      className={cn(className)}
+    >
+      {children}
+    </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
+import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { servicesList } from "@/mocks/servicesList";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
 
@@ -7,12 +8,12 @@ import { ServiceCard } from "./ServiceCard";
 
 export const ServicesSection = () => {
   return (
-    <section className="sm:overflow-hidden py-24 bg-on-primary">
-      <div className="mx-auto container lg:px-12 px-8">
+    <section className="py-24 bg-on-primary" id="servicos">
+      <div className="mx-auto lg:container lg:px-12 md:px-10 px-8">
         <div className="flex flex-wrap justify-between gap-4">
-          <h2 className="text-4xl md:text-5xl leading-[1.03] font-service-secondary">
+          <SubtitleSectionService>
             Como posso ajudar seu negócio
-          </h2>
+          </SubtitleSectionService>
 
           <p className="max-w-60 text-sm text-muted leading-snug self-end">
             Soluções digitais pensadas para aproximar sua marca das pessoas.

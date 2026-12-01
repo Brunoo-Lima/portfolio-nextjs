@@ -9,3 +9,15 @@ export const SubtitleSection = ({
     </h2>
   );
 };
+
+export const SubtitleSectionService = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  return (
+    <h2 className="text-4xl md:text-5xl leading-[1.03] font-service-secondary">
+      {children}
+    </h2>
+  );
+};

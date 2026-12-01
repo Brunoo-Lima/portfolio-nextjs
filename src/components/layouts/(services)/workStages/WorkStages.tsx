@@ -1,15 +1,15 @@
 import Image from "next/image";
 
+import { SectionContainer } from "@/components/ui/section-container";
+import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { workStagesList } from "@/mocks/workStagesList";
 
 import { Stage } from "./Stage";
 
 export const WorkStages = () => {
   return (
-    <section className="py-24 container mx-auto md:px-12 px-8">
-      <h2 className="text-4xl md:text-5xl leading-[1.03] font-service-secondary">
-        Processo de trabalho
-      </h2>
+    <SectionContainer id="processo">
+      <SubtitleSectionService>Processo de trabalho</SubtitleSectionService>
 
       <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
         <div className="flex flex-col gap-y-8">
@@ -40,6 +40,6 @@ export const WorkStages = () => {
           />
         </div>
       </div>
-    </section>
+    </SectionContainer>
   );
 };

@@ -25,7 +25,9 @@ export default async function ServicesLayout({
   return (
     <>
       <HeaderService />
-      <main className="mt-24 pt-4 pb-0 relative font-service">{children}</main>
+      <main className="mt-24 pt-4 pb-0 relative font-service overflow-hidden">
+        {children}
+      </main>
       <Footer />
     </>
   );

@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import { DifferentialSection } from "@/components/layouts/(services)/differential/DifferentialSection";
 import { FAQ } from "@/components/layouts/(services)/faq/FAQ";
 import { HeroSection } from "@/components/layouts/(services)/HeroSection";
-import { ProjectsSection } from "@/components/layouts/(services)/projects/ProjectsSection";
 import { ServicesSection } from "@/components/layouts/(services)/servicesSection/ServicesSection";
 import { WorkStages } from "@/components/layouts/(services)/workStages/WorkStages";
 
@@ -33,7 +32,7 @@ export default function ServicesPage() {
     <>
       <HeroSection />
       <ServicesSection />
-      <ProjectsSection />
+      {/* <ProjectsSection /> */}
       <DifferentialSection />
       <WorkStages />
       <FAQ />

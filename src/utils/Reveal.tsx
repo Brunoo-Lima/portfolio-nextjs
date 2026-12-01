@@ -32,7 +32,7 @@ export function Reveal({
   return (
     <motion.div
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
       style={{ willChange: "transform, opacity" }}
       viewport={{ once, amount: 0.3 }}
       variants={variants}

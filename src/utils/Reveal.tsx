@@ -1,25 +1,40 @@
 "use client";
 
-import { motion, useInView, Variants } from "motion/react";
-import { ReactNode, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
-type RevealProps = {
-  children: ReactNode;
-  variants?: Variants;
-  className?: string;
-};
+import { Direction, slide, SlideOptions } from "./motion";
 
-export function Reveal({ children, variants, className }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
+interface RevealProps extends SlideOptions {
+  direction?: Direction;
+  once?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function Reveal({
+  direction = "bottom",
+  delay,
+  duration,
+  distance,
+  once = true,
+  className,
+  children,
+}: RevealProps) {
+  const reduce = useReducedMotion();
+  const variants = slide(reduce ? "none" : direction, {
+    delay,
+    duration,
+    distance,
+  });
 
   return (
     <motion.div
-      ref={ref}
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      animate="visible"
+      style={{ willChange: "transform, opacity" }}
+      viewport={{ once, amount: 0.3 }}
       variants={variants}
       className={cn(className)}
     >

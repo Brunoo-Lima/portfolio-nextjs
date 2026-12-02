@@ -3,12 +3,18 @@
 import { TranslatedNavLink } from "@/@types/ITypes";
 import { useMobileMenu } from "@/hooks/use-menu-mobile";
 
-import { MenuMobile } from "./MenuMobile";
+import { DropdownMenuPortfolio } from "./DropdownMenuPortfolio";
 
 export const HeaderMobileMenu = ({ links }: { links: TranslatedNavLink[] }) => {
-  const { navbarOpen, handleOpenNavbar } = useMobileMenu();
+  const { navbarOpen, closeNavbar } = useMobileMenu();
 
   if (!navbarOpen) return null;
 
-  return <MenuMobile links={links} onCloseNavbar={handleOpenNavbar} />;
+  return (
+    <DropdownMenuPortfolio
+      links={links}
+      isMenuOpen={navbarOpen}
+      closeMenu={closeNavbar}
+    />
+  );
 };

@@ -21,7 +21,7 @@ export const differentialsList = [
     visual: {
       title: "Performance",
       description: "Carregamento otimizado",
-      labels: ["Speed", "Optimization"] as [string, string],
+      labels: ["Velocidade", "Otimização"] as [string, string],
       color: "#818cf8",
     },
   },

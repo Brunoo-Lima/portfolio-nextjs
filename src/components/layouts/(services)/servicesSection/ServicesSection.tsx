@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 
 import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { servicesList } from "@/mocks/servicesList";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
 
 import { ServiceCard } from "./ServiceCard";

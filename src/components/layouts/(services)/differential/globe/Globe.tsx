@@ -1,8 +1,9 @@
 "use client";
 
 import createGlobe from "cobe";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
+
+import { MountIn } from "@/utils/animation/mount-in";
 
 import { FloatingLabel } from "./FloatingLabel";
 
@@ -16,7 +17,7 @@ interface IGlobeProps {
   data: IGlobeData;
 }
 
-export const Globe = ({ data }: IGlobeProps) => {
+const Globe = ({ data }: IGlobeProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -27,16 +28,17 @@ export const Globe = ({ data }: IGlobeProps) => {
     let phi = 0;
     let width = canvas.offsetWidth;
     let animationFrame: number;
+    const devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const globe = createGlobe(canvas, {
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+      devicePixelRatio: devicePixelRatio,
+      width: width * devicePixelRatio,
+      height: width * devicePixelRatio,
       phi: 0,
       theta: 0.25,
       dark: 1,
       diffuse: 1.2,
-      mapSamples: 16000,
+      mapSamples: 8000,
       mapBrightness: 6,
       baseColor: [0.35, 0.35, 0.65],
       markerColor: [0.65, 0.7, 1],
@@ -81,7 +83,6 @@ export const Globe = ({ data }: IGlobeProps) => {
 
   return (
     <div className="relative isolate mx-auto flex w-full max-w-125 flex-col items-center">
-      {/* Dotted background */}
       <div
         aria-hidden="true"
         className="
@@ -92,18 +93,12 @@ export const Globe = ({ data }: IGlobeProps) => {
         "
       />
 
-      {/* Globe container */}
       <div className="relative aspect-square w-full">
-        {/* Background glow */}
         <div
           aria-hidden="true"
-          className="
-            absolute inset-[20%] -z-10
-            rounded-full bg-indigo-500/15 blur-[90px]
-          "
+          className="pointer-events-none absolute inset-[5%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22)_0%,transparent_70%)]"
         />
 
-        {/* Orbital lines */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10"
@@ -129,17 +124,14 @@ export const Globe = ({ data }: IGlobeProps) => {
           />
         </div>
 
-        {/* Globe */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
           className="aspect-square w-full"
         />
 
-        {/* Floating label - top left */}
         <FloatingLabel label={data.labels[0]} className="top-[24%] left-[2%]" />
 
-        {/* Floating label - bottom right */}
         <FloatingLabel
           label={data.labels[1]}
           className="right-[2%] bottom-[24%]"
@@ -147,24 +139,16 @@ export const Globe = ({ data }: IGlobeProps) => {
         />
       </div>
 
-      {/* Dynamic description */}
       <div className="relative -mt-5 min-h-20 text-center" aria-live="polite">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={data.title}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-          >
-            <h3 className="text-xl font-semibold text-foreground">
-              {data.title}
-            </h3>
-
-            <p className="mt-1 text-sm text-muted">{data.description}</p>
-          </motion.div>
-        </AnimatePresence>
+        <MountIn key={data.title}>
+          <h3 className="text-xl font-semibold text-foreground">
+            {data.title}
+          </h3>
+          <p className="mt-1 text-sm text-muted">{data.description}</p>
+        </MountIn>
       </div>
     </div>
   );
 };
+
+export default Globe;

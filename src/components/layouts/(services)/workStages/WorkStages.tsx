@@ -3,7 +3,8 @@ import Image from "next/image";
 import { SectionContainer } from "@/components/ui/section-container";
 import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { workStagesList } from "@/mocks/workStagesList";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
+import { StaggerItem, StaggerList } from "@/utils/animation/stagger";
 
 import { Stage } from "./Stage";
 
@@ -15,17 +16,17 @@ export const WorkStages = () => {
       </Reveal>
 
       <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
-        <div className="flex flex-col gap-y-8">
+        <StaggerList className="flex flex-col gap-y-8">
           {workStagesList.map((stage) => (
-            <Reveal key={stage.id} direction="top" delay={0.3 + stage.id * 0.1}>
+            <StaggerItem key={stage.id}>
               <Stage stage={stage} />
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
 
         <Reveal
           direction="none"
-          delay={0.5}
+          delay={0.2}
           className="relative isolate w-full"
         >
           <div

@@ -1,6 +1,6 @@
 import { SubtitleSectionService } from "@/components/ui/subtitle-section";
 import { faqs } from "@/mocks/faqs";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 import { ContactCTA } from "./ContactCTA";
 

@@ -12,6 +12,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
 import { WhatsAppWrapper } from "@/components/whatsapp/whatsApp-wrapper";
+import { MotionProvider } from "@/contexts/motion-provider";
 import { routing } from "@/i18n/routing";
 
 const font__primary = Roboto({
@@ -72,7 +73,9 @@ export default async function LocaleLayout({
       <body
         className={`${font__primary.variable} ${font__secondary.variable} ${font__service.variable} ${font__service__secondary.variable} bg-background text-foreground antialiased`}
       >
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </NextIntlClientProvider>
 
         <WhatsAppWrapper />
       </body>

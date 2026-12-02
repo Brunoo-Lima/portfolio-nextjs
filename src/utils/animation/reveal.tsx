@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-
-import { cn } from "@/lib/utils";
+import * as m from "motion/react-m";
+import { useMemo } from "react";
 
 import { Direction, slide, SlideOptions } from "./motion";
 
@@ -22,23 +21,20 @@ export function Reveal({
   className,
   children,
 }: RevealProps) {
-  const reduce = useReducedMotion();
-  const variants = slide(reduce ? "none" : direction, {
-    delay,
-    duration,
-    distance,
-  });
+  const variants = useMemo(
+    () => slide(direction, { delay, duration, distance }),
+    [direction, delay, duration, distance],
+  );
 
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
-      style={{ willChange: "transform, opacity" }}
-      viewport={{ once, amount: 0.3 }}
+      viewport={{ once, margin: "-80px" }}
       variants={variants}
-      className={cn(className)}
+      className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

@@ -69,10 +69,10 @@
     "project": [
       {
         "image": "/img/projects/mastercash.webp",
-        "href": "https://finance-app-mastercash.vercel.app/",
+        "href": "https://github.com/Brunoo-Lima/finance-app/tree/v4.0",
         "type": "Software",
         "title": "MasterCash",
-        "description": "Financial software for managing finances, featuring straightforward and intuitive interfaces, transactions, and charts for data visualization.",
+        "description": "A full-stack personal finance management application featuring transaction logging and categorization, balance tracking, financial goal setting, and data visualization through charts. The back-end is being developed using Java and Spring Boot, incorporating a REST API, JWT authentication, data validation, and global exception handling.",
         "view": "View"
       },
       {
@@ -80,15 +80,15 @@
         "href": "https://github.com/Brunoo-Lima/identity-service",
         "type": "Software",
         "title": "Login System",
-        "description": "The project covers registration, JWT authentication, email verification, session renewal using refresh tokens, password recovery, and management of the authenticated profile.",
+        "description": "Identity management and authentication service, developed using Clean Architecture and SOLID principles. It implements user registration, JWT authentication, session renewal via refresh tokens, email verification, password recovery, and profile management.",
         "view": "View"
       },
       {
-        "image": "",
+        "image": "/img/projects/reading-goals.webp",
         "href": "https://github.com/Brunoo-Lima/reading-goals-api",
         "type": "Software",
-        "title": "Soon",
-        "description": "A reading journal that allows users to log their daily reading and set reading goals. The app is intuitive and easy to use, helping users track their reading progress and motivating them to read more.",
+        "title": "Reading Journal",
+        "description": "A full-stack application for managing reading habits, allowing users to log daily reading, set goals, and track progress. Developed using Clean Architecture, SOLID principles, and automated testing, with artificial intelligence integration via the OpenAI API.",
         "view": "View"
       }
     ]

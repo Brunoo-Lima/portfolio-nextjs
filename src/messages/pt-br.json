@@ -70,10 +70,10 @@
     "project": [
       {
         "image": "/img/projects/mastercash.webp",
-        "href": "https://finance-app-mastercash.vercel.app/",
+        "href": "https://github.com/Brunoo-Lima/finance-app/tree/v4.0",
         "type": "Software",
         "title": "MasterCash",
-        "description": "Software financeiro para controle de finanças, com interfaces diretas e intuitivas, transações e gráficos para visualização dos dados.",
+        "description": "Aplicação full-stack de gerenciamento de finanças pessoais, com registro e categorização de transações, acompanhamento de saldo, metas financeiras e visualização de dados por meio de gráficos. Back-end em desenvolvimento com Java e Spring Boot, utilizando API REST, autenticação JWT, validação de dados e tratamento global de exceções.",
         "view": "Visualizar"
       },
       {
@@ -81,15 +81,15 @@
         "href": "https://github.com/Brunoo-Lima/identity-service",
         "type": "Software",
         "title": "Sistema de Login",
-        "description": "O projeto cobre cadastro, autenticação com JWT, verificação de e-mail, renovação de sessão com refresh token, recuperação de senha e gerenciamento do perfil autenticado.",
+        "description": "Serviço de gerenciamento de identidades e autenticação, desenvolvido com Clean Architecture e princípios SOLID. Implementa cadastro de usuários, autenticação JWT, renovação de sessão com refresh token, verificação de e-mail, recuperação de senha e gerenciamento de perfil.",
         "view": "Visualizar"
       },
       {
-        "image": "",
+        "image": "/img/projects/reading-goals.webp",
         "href": "https://github.com/Brunoo-Lima/reading-goals-api",
         "type": "Software",
-        "title": "Em breve",
-        "description": "Diário de leitura que permite aos usuários registrar suas leituras diárias e estabelecer metas de leitura. A aplicação é intuitiva e fácil de usar, ajudando os usuários a acompanhar seu progresso de leitura e a motivá-los a ler mais.",
+        "title": "Diário de Leitura",
+        "description": "Aplicação full-stack para gerenciamento de hábitos de leitura, permitindo o registro de leituras diárias, definição de metas e acompanhamento de progresso. Desenvolvida com Clean Architecture, princípios SOLID, testes automatizados e integração com inteligência artificial através da API da OpenAI.",
         "view": "Visualizar"
       }
     ]

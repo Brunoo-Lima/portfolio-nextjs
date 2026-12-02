@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { SectionContainer } from "@/components/ui/section-container";
 import { SubtitleSection } from "@/components/ui/subtitle-section";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 import { ProjectsList } from "./ProjectsList";
 

@@ -85,10 +85,10 @@
         "view": "Visualizar"
       },
       {
-        "image": "/img/projects/em-breve.webp",
+        "image": "",
         "href": "https://github.com/Brunoo-Lima/reading-goals-api",
         "type": "Software",
-        "title": "Diário de leitura (em construção)",
+        "title": "Em breve",
         "description": "Diário de leitura que permite aos usuários registrar suas leituras diárias e estabelecer metas de leitura. A aplicação é intuitiva e fácil de usar, ajudando os usuários a acompanhar seu progresso de leitura e a motivá-los a ler mais.",
         "view": "Visualizar"
       }

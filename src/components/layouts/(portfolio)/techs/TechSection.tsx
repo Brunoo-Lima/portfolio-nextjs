@@ -1,22 +1,16 @@
-"use client";
-
 import { CodeXmlIcon, ServerIcon, WrenchIcon } from "lucide-react";
-import { useInView } from "motion/react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { getTranslations } from "next-intl/server";
 
 import { SectionContainer } from "@/components/ui/section-container";
 import { SubtitleSection } from "@/components/ui/subtitle-section";
 import { backendList, frontendList, toolsList } from "@/mocks/techList";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 import { TechCategory } from "./TechCategory";
 
-export const Techs = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref as any, { once: true });
-  const t = useTranslations("Techs");
+export const TechSection = async () => {
+  const t = await getTranslations("Techs");
 
   const categories = [
     { icon: CodeXmlIcon, label: "Front-end", items: frontendList },
@@ -46,12 +40,9 @@ export const Techs = () => {
           />
         </Reveal>
 
-        <div
-          className="lg:w-1/2 w-full lg:mx-auto max-w-full pt-6 space-y-3"
-          ref={ref}
-        >
+        <div className="lg:w-1/2 w-full lg:mx-auto max-w-full pt-6 space-y-3">
           {categories.map((cat) => (
-            <TechCategory key={cat.label} {...cat} isInView={isInView} />
+            <TechCategory key={cat.label} {...cat} />
           ))}
         </div>
       </div>

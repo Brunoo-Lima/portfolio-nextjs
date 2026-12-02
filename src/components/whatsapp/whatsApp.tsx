@@ -1,12 +1,14 @@
+import { usePathname } from "next/navigation";
+
 import { WhatsAppIcon } from "@/components/icons";
+import { getWhatsAppUrl } from "@/utils/whatsapp";
 
 const WhatsApp = () => {
-  const message = "Olá, vim pelo site!";
-  const url = `https://wa.me/5511911908708?text=${encodeURIComponent(message)}`;
+  const pathname = usePathname();
 
   return (
     <a
-      href={url}
+      href={getWhatsAppUrl(pathname === "/" ? "portfolio" : "budget")}
       target="_blank"
       title="WhatsApp"
       rel="noopener noreferrer nofollow"

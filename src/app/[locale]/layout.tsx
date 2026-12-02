@@ -1,28 +1,46 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { JetBrains_Mono, Roboto } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Manrope,
+  Roboto,
+} from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
-import { Footer } from "@/components/layouts/Footer";
-import { Header } from "@/components/layouts/header/Header";
 import { WhatsAppWrapper } from "@/components/whatsapp/whatsApp-wrapper";
+import { MotionProvider } from "@/contexts/motion-provider";
 import { routing } from "@/i18n/routing";
 
 const font__primary = Roboto({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-primary",
+  variable: "--font-primary-next",
 });
 
 const font__secondary = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
-  variable: "--font-secondary",
+  variable: "--font-secondary-next",
+});
+
+const font__service = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-service-next",
+});
+
+const font__service__secondary = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  variable: "--font-service-secondary-next",
 });
 
 export const metadata: Metadata = {
@@ -50,17 +68,13 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  console.log(locale);
-
   return (
-    <html lang={locale}>
+    <html lang={locale} className="scroll-smooth">
       <body
-        className={`${font__primary.variable} ${font__secondary.variable} bg-primary-black text-primary-white antialiased scrollbar-thumb-emerald-500 scrollbar-track-primary-black scrollbar-thin`}
+        className={`${font__primary.variable} ${font__secondary.variable} ${font__service.variable} ${font__service__secondary.variable} bg-background text-foreground antialiased`}
       >
         <NextIntlClientProvider>
-          <Header />
-          {children}
-          <Footer />
+          <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
 
         <WhatsAppWrapper />

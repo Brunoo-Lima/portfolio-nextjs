@@ -4,7 +4,7 @@
     "experience": "Experience",
     "techs": "Technologies",
     "projects": "Projects",
-    "services": "services"
+    "services": "Services"
   },
   "Hero": {
     "title": "Hello, I am",
@@ -84,10 +84,10 @@
         "view": "View"
       },
       {
-        "image": "/img/projects/em-breve.webp",
+        "image": "",
         "href": "https://github.com/Brunoo-Lima/reading-goals-api",
         "type": "Software",
-        "title": "Reading Journal (under construction)",
+        "title": "Soon",
         "description": "A reading journal that allows users to log their daily reading and set reading goals. The app is intuitive and easy to use, helping users track their reading progress and motivating them to read more.",
         "view": "View"
       }

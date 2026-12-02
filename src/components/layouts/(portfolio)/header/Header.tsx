@@ -4,7 +4,6 @@ import { NavLinksProps, TranslatedNavLink } from "@/@types/ITypes";
 import { HeaderContainer } from "@/components/ui/header-container";
 import { Logo } from "@/components/ui/logo";
 import { MobileMenuProvider } from "@/contexts/menu-mobile-context";
-import { Reveal } from "@/utils/Reveal";
 
 import { HeaderMobileButton } from "./HeaderMobile/HeaderMobileButton";
 import { HeaderMobileMenu } from "./HeaderMobile/HeaderMobileMenu";
@@ -35,9 +34,7 @@ export const Header = async () => {
     <HeaderContainer>
       <MobileMenuProvider>
         <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
-          <Reveal direction="none">
-            <Logo href="/" />
-          </Reveal>
+          <Logo href="/" />
 
           <HeaderMobileButton />
 
@@ -45,19 +42,15 @@ export const Header = async () => {
             className="hidden tablet:flex tablet:items-center tablet:gap-x-6 tablet:w-auto"
             id="navbar"
           >
-            <Reveal direction="right" delay={0.2}>
-              <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
-                {visibleNavLinks.map((link) => (
-                  <li key={link.id}>
-                    <NavLink href={link.href} label={link.label} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
+              {visibleNavLinks.map((link) => (
+                <li key={link.id}>
+                  <NavLink href={link.href} label={link.label} />
+                </li>
+              ))}
+            </ul>
 
-            <Reveal direction="none" delay={0.3 + visibleNavLinks.length * 0.1}>
-              <SwitcherLanguage />
-            </Reveal>
+            <SwitcherLanguage />
           </div>
         </div>
 

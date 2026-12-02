@@ -1,17 +1,17 @@
 import { Link } from "@/i18n/navigation";
 
-type NavLinkProps = {
+interface INavLinkProps {
   href: string;
   label: string;
   onClick?: () => void;
-};
+}
 
-export const NavLink = ({ label, href, onClick }: NavLinkProps) => {
+export const NavLink = ({ label, href, onClick }: INavLinkProps) => {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className="block py-2 pl-3 pr-4 text-foreground md:text-base rounded md:p-0 hover:text-primary transition duration-300 hover:cursor-pointer relative link-menu font-secondary"
+      className="block py-2 pl-3 pr-4 text-foreground tablet:text-base rounded tablet:p-0 hover:text-primary transition duration-300 hover:cursor-pointer relative link-menu font-secondary"
     >
       {label}
     </Link>

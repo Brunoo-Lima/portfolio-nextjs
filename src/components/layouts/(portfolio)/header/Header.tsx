@@ -1,22 +1,15 @@
-"use client";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { useLocale, useTranslations } from "next-intl";
-
-import { ButtonMobileMenu } from "@/components/ui/button/ButtonMobileMenu";
+import { NavLinksProps, TranslatedNavLink } from "@/@types/ITypes";
 import { HeaderContainer } from "@/components/ui/header-container";
 import { Logo } from "@/components/ui/logo";
-import { useMobile } from "@/hooks/use-mobile";
+import { MobileMenuProvider } from "@/contexts/menu-mobile-context";
 import { Reveal } from "@/utils/Reveal";
 
-import { MenuMobile } from "./MenuMobile";
+import { HeaderMobileButton } from "./HeaderMobile/HeaderMobileButton";
+import { HeaderMobileMenu } from "./HeaderMobile/HeaderMobileMenu";
 import { NavLink } from "./NavLink";
 import { SwitcherLanguage } from "./SwitcherLanguage";
-
-export type NavLinksProps = {
-  title: string;
-  id: number;
-  href: string;
-};
 
 const navLinks: NavLinksProps[] = [
   { id: 1, title: "about", href: "#about" },
@@ -26,59 +19,50 @@ const navLinks: NavLinksProps[] = [
   { id: 5, title: "services", href: "/servicos" },
 ];
 
-export const Header = () => {
-  const t = useTranslations("Header");
-  const locale = useLocale();
-  const { navbarOpen, handleOpenNavbar } = useMobile();
+export const Header = async () => {
+  const t = await getTranslations("Header");
+  const locale = await getLocale();
 
-  const visibleNavLinks = navLinks.filter((link) => {
-    if (link.href === "/servicos" && locale === "en") {
-      return false;
-    }
-
-    return true;
-  });
+  const visibleNavLinks: TranslatedNavLink[] = navLinks
+    .filter((link) => !(link.href === "/servicos" && locale === "en"))
+    .map((link) => ({
+      id: link.id,
+      href: link.href,
+      label: t(link.title),
+    }));
 
   return (
     <HeaderContainer>
-      <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
-        <Reveal direction="none">
-          <Logo href="/" />
-        </Reveal>
-
-        <ButtonMobileMenu
-          onOpenNavbar={handleOpenNavbar}
-          openNavbar={navbarOpen}
-          className="tablet:hidden"
-        />
-
-        <div
-          className="hidden tablet:flex tablet:items-center tablet:gap-x-6 tablet:w-auto"
-          id="navbar"
-        >
-          <Reveal direction="right" delay={0.2}>
-            <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
-              {visibleNavLinks.map((link) => (
-                <li key={link.id}>
-                  <NavLink href={link.href} label={t(link.title)} />
-                </li>
-              ))}
-            </ul>
+      <MobileMenuProvider>
+        <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
+          <Reveal direction="none">
+            <Logo href="/" />
           </Reveal>
 
-          <Reveal direction="none" delay={0.3 + visibleNavLinks.length * 0.1}>
-            <SwitcherLanguage />
-          </Reveal>
+          <HeaderMobileButton />
+
+          <div
+            className="hidden tablet:flex tablet:items-center tablet:gap-x-6 tablet:w-auto"
+            id="navbar"
+          >
+            <Reveal direction="right" delay={0.2}>
+              <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
+                {visibleNavLinks.map((link) => (
+                  <li key={link.id}>
+                    <NavLink href={link.href} label={link.label} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal direction="none" delay={0.3 + visibleNavLinks.length * 0.1}>
+              <SwitcherLanguage />
+            </Reveal>
+          </div>
         </div>
-      </div>
 
-      {navbarOpen && (
-        <MenuMobile
-          links={visibleNavLinks}
-          t={t}
-          onCloseNavbar={handleOpenNavbar}
-        />
-      )}
+        <HeaderMobileMenu links={visibleNavLinks} />
+      </MobileMenuProvider>
     </HeaderContainer>
   );
 };

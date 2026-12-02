@@ -1,16 +1,16 @@
-import { NavLinksProps } from "./Header";
-import { NavLink } from "./NavLink";
-import { SwitcherLanguage } from "./SwitcherLanguage";
+import { TranslatedNavLink } from "@/@types/ITypes";
+
+import { NavLink } from "../NavLink";
+import { SwitcherLanguage } from "../SwitcherLanguage";
 
 type IMenuMobileProps = {
-  links: Array<NavLinksProps>;
-  t: any;
+  links: TranslatedNavLink[];
   onCloseNavbar?: () => void;
 };
 
-export const MenuMobile = ({ links, t, onCloseNavbar }: IMenuMobileProps) => {
+export const MenuMobile = ({ links, onCloseNavbar }: IMenuMobileProps) => {
   return (
-    <div className="md:hidden absolute bg-[#0f0f0f] h-screen w-full z-50">
+    <div className="tablet:hidden absolute bg-[#0f0f0f] h-screen w-full z-50">
       <ul className="flex flex-col pt-16 px-4 text-center transition-all duration-500 ease-in-out">
         {links.map((link) => (
           <li
@@ -19,7 +19,7 @@ export const MenuMobile = ({ links, t, onCloseNavbar }: IMenuMobileProps) => {
           >
             <NavLink
               href={link.href}
-              label={t(link.title)}
+              label={link.label}
               onClick={onCloseNavbar}
             />
           </li>

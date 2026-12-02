@@ -1,21 +1,14 @@
-"use client";
-
+import { NavLinksProps } from "@/@types/ITypes";
 import { WhatsAppIcon2 } from "@/components/icons/WhatsappIcon2";
-import { ButtonMobileMenu } from "@/components/ui/button/ButtonMobileMenu";
 import { LinkButtonService } from "@/components/ui/button/LinkButtonService";
 import { HeaderContainer } from "@/components/ui/header-container";
 import { Logo } from "@/components/ui/logo";
-import { useMobile } from "@/hooks/use-mobile";
+import { MobileMenuProvider } from "@/contexts/menu-mobile-context";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
 
-import { DropdownMenu } from "./DropdownMenu";
+import { HeaderMobileButton } from "../../../ui/HeaderMobile/HeaderMobileButton";
+import { HeaderDropdown } from "./HeaderMobile/HeaderDropdown";
 import { NavLink } from "./NavLink";
-
-export type NavLinksProps = {
-  title: string;
-  id: number;
-  href: string;
-};
 
 export const navLinks: NavLinksProps[] = [
   { id: 1, title: "Serviços", href: "#servicos" },
@@ -26,39 +19,35 @@ export const navLinks: NavLinksProps[] = [
 ];
 
 export const HeaderService = () => {
-  const { navbarOpen, handleOpenNavbar, closeNavbar } = useMobile();
-
   return (
-    <HeaderContainer navbarOpen={navbarOpen}>
-      <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
-        <Logo href="/servicos" />
+    <HeaderContainer>
+      <MobileMenuProvider>
+        <div className="flex flex-wrap items-center justify-between mx-auto p-8 lg:container">
+          <Logo href="/servicos" />
 
-        <ButtonMobileMenu
-          onOpenNavbar={handleOpenNavbar}
-          openNavbar={navbarOpen}
-          className="tablet:hidden"
-        />
+          <HeaderMobileButton />
 
-        <div className="hidden tablet:flex tablet:items-center tablet:space-x-6 tablet:w-auto">
-          <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <NavLink href={link.href} label={link.title} />
-              </li>
-            ))}
-          </ul>
+          <div className="hidden tablet:flex tablet:items-center tablet:space-x-6 tablet:w-auto">
+            <ul className="flex gap-4 items-center md:flex-row md:space-x-3 mt-0">
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <NavLink href={link.href} label={link.title} />
+                </li>
+              ))}
+            </ul>
 
-          <LinkButtonService
-            classNameCustom="py-2 px-2"
-            href={getWhatsAppUrl("budget")}
-          >
-            Orçamento
-            <WhatsAppIcon2 />
-          </LinkButtonService>
+            <LinkButtonService
+              classNameCustom="py-2 px-2"
+              href={getWhatsAppUrl("budget")}
+            >
+              Orçamento
+              <WhatsAppIcon2 />
+            </LinkButtonService>
+          </div>
         </div>
-      </div>
 
-      <DropdownMenu closeMenu={closeNavbar} isMenuOpen={navbarOpen} />
+        <HeaderDropdown />
+      </MobileMenuProvider>
     </HeaderContainer>
   );
 };

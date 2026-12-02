@@ -4,8 +4,8 @@ import { WhatsAppIcon2 } from "@/components/icons/WhatsappIcon2";
 import { LinkButtonService } from "@/components/ui/button/LinkButtonService";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
 
-import { navLinks } from "./HeaderService";
-import { NavLink } from "./NavLink";
+import { navLinks } from "../HeaderService";
+import { NavLink } from "../NavLink";
 
 interface IDropdownMenuProps {
   isMenuOpen: boolean;
@@ -37,7 +37,7 @@ export const DropdownMenu = ({ isMenuOpen, closeMenu }: IDropdownMenuProps) => {
         inert={!isMenuOpen}
         className={`${
           isMenuOpen
-            ? "max-h-[calc(100vh-112px)] translate-y-0 py-6 opacity-100"
+            ? "navbar-open max-h-[calc(100vh-112px)] translate-y-0 py-6 opacity-100"
             : "pointer-events-none max-h-0 -translate-y-3 overflow-hidden py-0 opacity-0"
         } relative z-10 grid gap-6 bg-background px-[6%] transition-[max-height,opacity,transform,padding] duration-300 ease-out tablet:hidden border-b border-border`}
       >

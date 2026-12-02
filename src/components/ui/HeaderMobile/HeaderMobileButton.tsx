@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonMobileMenu } from "@/components/ui/button/ButtonMobileMenu";
+import { ButtonMobileMenu } from "@/components/ui/HeaderMobile/ButtonMobileMenu";
 import { useMobileMenu } from "@/hooks/use-menu-mobile";
 
 export const HeaderMobileButton = () => {

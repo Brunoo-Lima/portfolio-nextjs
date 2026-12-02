@@ -2,10 +2,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { NavLinksProps, TranslatedNavLink } from "@/@types/ITypes";
 import { HeaderContainer } from "@/components/ui/header-container";
+import { HeaderMobileButton } from "@/components/ui/HeaderMobile/HeaderMobileButton";
 import { Logo } from "@/components/ui/logo";
 import { MobileMenuProvider } from "@/contexts/menu-mobile-context";
 
-import { HeaderMobileButton } from "./HeaderMobile/HeaderMobileButton";
 import { HeaderMobileMenu } from "./HeaderMobile/HeaderMobileMenu";
 import { NavLink } from "./NavLink";
 import { SwitcherLanguage } from "./SwitcherLanguage";

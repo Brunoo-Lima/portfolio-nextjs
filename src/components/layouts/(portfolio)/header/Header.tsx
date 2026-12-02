@@ -10,7 +10,7 @@ import { HeaderMobileMenu } from "./HeaderMobile/HeaderMobileMenu";
 import { NavLink } from "./NavLink";
 import { SwitcherLanguage } from "./SwitcherLanguage";
 
-const navLinks: NavLinksProps[] = [
+export const navLinks: NavLinksProps[] = [
   { id: 1, title: "about", href: "#about" },
   { id: 2, title: "experience", href: "#experience" },
   { id: 3, title: "techs", href: "#techs" },

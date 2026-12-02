@@ -25,7 +25,7 @@ export const SwitcherLanguage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-y-1">
+    <div className="flex gap-2 items-center justify-center">
       <button
         disabled={isPending}
         type="button"

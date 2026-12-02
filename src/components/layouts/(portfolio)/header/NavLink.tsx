@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 interface INavLinkProps {
   href: string;
   label: string;
-  onClick?: () => void;
+  onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const NavLink = ({ label, href, onClick }: INavLinkProps) => {

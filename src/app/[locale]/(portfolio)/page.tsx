@@ -5,7 +5,7 @@ import { Experience } from "@/components/layouts/(portfolio)/experience/Experien
 import { Hero } from "@/components/layouts/(portfolio)/Hero";
 import { Project } from "@/components/layouts/(portfolio)/project/Project";
 import { Recomendations } from "@/components/layouts/(portfolio)/Recomendations";
-import { Techs } from "@/components/layouts/(portfolio)/techs/Techs";
+import { TechSection } from "@/components/layouts/(portfolio)/techs/TechSection";
 
 export default async function HomePage({
   params,
@@ -20,7 +20,7 @@ export default async function HomePage({
       <Hero />
       <About />
       <Experience />
-      <Techs />
+      <TechSection />
       <Project />
       <Recomendations />
     </>

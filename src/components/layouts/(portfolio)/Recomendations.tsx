@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { SubtitleSection } from "@/components/ui/subtitle-section";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 export const Recomendations = async () => {
   const t = await getTranslations("Recomendations");

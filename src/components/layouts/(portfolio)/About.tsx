@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { ButtonDownload } from "@/components/ui/button/ButtonDownload";
 import { SectionContainer } from "@/components/ui/section-container";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 export const About = async () => {
   const t = await getTranslations("About");
@@ -24,6 +24,7 @@ export const About = async () => {
               width={360}
               height={453}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+              loading="lazy"
             />
           </figure>
         </Reveal>

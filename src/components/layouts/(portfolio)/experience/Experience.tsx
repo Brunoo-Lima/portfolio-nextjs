@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { SubtitleSection } from "@/components/ui/subtitle-section";
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 import { Companies } from "./Companies";
 

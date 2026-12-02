@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { Reveal } from "@/utils/Reveal";
+import { Reveal } from "@/utils/animation/reveal";
 
 interface ICompaniesProps {
   companies: any[];
@@ -62,6 +62,7 @@ export const Companies = ({ companies }: ICompaniesProps) => {
                       width={32}
                       height={32}
                       className="block size-8 mt-1"
+                      loading="lazy"
                     />
                   </figure>
                 </div>

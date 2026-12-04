@@ -2,11 +2,15 @@
 
 import { TypeAnimation } from "react-type-animation";
 
-export const TitleAnimation = () => {
+interface ITitleAnimationProps {
+  title: string;
+}
+
+export const TitleAnimation = ({ title }: ITitleAnimationProps) => {
   return (
     <h1 className="md:text-6xl text-4xl md:text-start text-center leading-tight">
       <span className="bg-linear-to-r from-primary-start to-primary-end bg-clip-text text-transparent font-bold">
-        Olá, eu sou{" "}
+        {title}
       </span>
       <span className="sr-only">Bruno, FullStack Developer, SEO Analyst</span>
       <br />

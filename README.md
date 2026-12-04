@@ -2,7 +2,7 @@
 
 Portfólio pessoal desenvolvido para apresentar meus projetos, experiências e tecnologias, com suporte a português e inglês.
 
-🔗 **Acesse o projeto:** [bruno-lima.vercel.app](https://bruno-lima.vercel.app/)
+🔗 **Acesse o projeto:** [bruno-lima.vercel.app](https://www.brunosl.com.br/)
 
 ## ✨ Destaques
 
@@ -81,4 +81,4 @@ Este projeto é um portfólio pessoal. Para reutilização do conteúdo, imagens
 
 ## 📬 Contato
 
-Para saber mais sobre o trabalho ou iniciar uma conversa, acesse o [portfólio](https://bruno-lima.vercel.app/).
+Para saber mais sobre o trabalho ou iniciar uma conversa, acesse o [portfólio](https://www.brunosl.com.br/).

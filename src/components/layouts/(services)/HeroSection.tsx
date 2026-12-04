@@ -33,7 +33,7 @@ export const HeroSection = () => {
           </LinkButtonService>
 
           <a
-            href="#services"
+            href="#servicos"
             className="inline-flex items-center gap-3 text-sm text-muted transition hover:text-foreground"
           >
             Explore os serviços

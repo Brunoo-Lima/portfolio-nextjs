@@ -17,7 +17,7 @@ export const Hero = async () => {
         <div className="relative grid grid-cols-1 gap-2 items-center z-10">
           <TitleAnimation title={t("title")} />
 
-          <p className="md:text-3xl text-xl md:text-start text-center leading-tight mb-8 text-muted">
+          <p className="md:text-2xl text-xl max-w-2xl md:text-start text-center leading-tight mb-8 text-muted">
             {t("subtitle")}
           </p>
 
